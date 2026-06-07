@@ -1,0 +1,1383 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFRARY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7;--paper-deep:#efe7d6;--card:rgba(255,255,255,0.5);
+  --ink:#2a2723;--ink-s:#6f675a;--ink-f:#a99f8c;
+  --shu:#b8402c;
+  --green:#3f6b52;--green-bg:rgba(63,107,82,.1);
+  --indigo:#3a5a76;--indigo-bg:rgba(58,90,118,.1);
+  --gold:#9c7322;--gold-bg:rgba(156,115,34,.1);
+  --rose:#9e4b6e;--rose-bg:rgba(158,75,110,.1);
+  --teal:#2a7a6e;--teal-bg:rgba(42,122,110,.1);
+  --rule:#ddd2bd;--line:rgba(42,39,35,.08);
+  --r:var(--serif);--l:"EB Garamond",serif;
+  --serif:"Shippori Mincho",serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.5),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  -webkit-font-smoothing:antialiased;line-height:1.8;min-height:100vh;}
+.wrap{max-width:680px;margin:0 auto;padding:38px 22px 130px;}
+
+/* top bar */
+.bar{display:flex;flex-direction:column;align-items:center;margin-bottom:24px;gap:14px;}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.logo-icon{width:52px;height:52px;}
+.logo-name{font-family:var(--l);font-size:28px;letter-spacing:.5em;color:#3d2f1e;line-height:1;}
+.logo-sub{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--gold);margin-top:2px;}
+.logo-quote{font-family:var(--l);font-style:italic;font-size:14px;color:var(--gold);opacity:.8;}
+.logo-em{font-weight:700;letter-spacing:.18em;}
+.catch{font-family:var(--serif);font-size:13px;color:var(--ink-s);letter-spacing:.08em;text-align:center;margin-top:4px;}
+.bar-r{display:flex;align-items:center;gap:6px;width:100%;}
+.tagmgr{font-family:var(--serif);font-size:12px;color:var(--ink-s);background:none;border:1px solid var(--rule);border-radius:16px;padding:7px 10px;cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0;}
+.tagmgr:hover{border-color:var(--shu);color:var(--shu);}
+.seg{display:flex;border:1px solid var(--rule);border-radius:20px;overflow:hidden;flex:1;}
+.seg button{font-family:var(--serif);font-size:12px;letter-spacing:.04em;padding:7px 4px;background:none;border:none;color:var(--ink-s);cursor:pointer;transition:.2s;white-space:nowrap;flex:1;text-align:center;}
+.seg button.on{background:var(--ink);color:var(--paper);}
+.seg button.on.share-on{background:var(--teal);}
+
+/* date header */
+.datehead{text-align:center;padding:4px 0 20px;border-bottom:1px solid var(--rule);margin-bottom:26px;}
+.yr{font-family:var(--l);font-size:14px;letter-spacing:.3em;color:var(--ink-f);margin-bottom:3px;}
+.dm{font-size:32px;font-weight:700;letter-spacing:.04em;line-height:1.2;}
+.wd{font-size:18px;color:var(--ink-s);font-weight:500;}
+.wd.sun{color:var(--shu);}.wd.sat{color:var(--indigo);}
+.nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;}
+.nav button{font-family:var(--serif);background:none;border:1px solid var(--rule);color:var(--ink-s);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.2s;}
+.nav button:hover{border-color:var(--shu);color:var(--shu);}
+.nav .today{width:auto;border-radius:16px;padding:0 14px;font-size:12px;letter-spacing:.14em;}
+
+/* mode switch */
+.msw{display:flex;gap:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:22px;}
+.msw button{flex:1;font-family:var(--serif);font-size:15px;letter-spacing:.06em;padding:11px 8px;background:none;border:none;cursor:pointer;color:var(--ink-s);transition:.2s;}
+.msw .msw-own.on{background:var(--ink);color:var(--paper);}
+.msw .msw-oth.on{background:var(--ink);color:var(--paper);}
+
+/* source field */
+.src-field{margin-bottom:18px;}
+.src-label{font-family:var(--l);font-style:italic;font-size:12px;color:var(--ink-s);letter-spacing:.06em;margin-bottom:5px;}
+.src-in{width:100%;font-family:var(--serif);font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:9px;background:#fff;color:var(--ink);outline:none;}
+.src-in:focus{border-color:var(--gold);}
+
+/* experience cards */
+.section{margin-bottom:22px;}
+.sec-label{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;}
+.sec-label .jp{font-size:19px;font-weight:600;letter-spacing:.08em;position:relative;padding-left:15px;}
+.sec-label .jp::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;}
+.section.good .jp::before{background:var(--green);}.section.improve .jp::before{background:var(--indigo);}
+.sec-label .en{font-family:var(--l);font-style:italic;font-size:13px;color:var(--ink-f);}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid;border-radius:10px;padding:13px 13px 11px 15px;margin-bottom:10px;}
+.section.good .card{border-left-color:var(--green);}.section.improve .card{border-left-color:var(--indigo);}
+.card .what,.card .why{width:100%;border:none;background:transparent;font-family:var(--serif);outline:none;color:var(--ink);}
+.card .what{font-size:17px;font-weight:600;padding:0 22px 6px 0;}
+.card .why{font-size:15px;resize:none;overflow:hidden;line-height:1.85;padding:6px 0 0;border-top:1px dashed var(--rule);min-height:28px;color:var(--ink-s);}
+.card .what::placeholder,.card .why::placeholder{color:var(--ink-f);font-style:italic;opacity:.75;font-weight:400;}
+.card .rm{position:absolute;top:8px;right:8px;border:none;background:none;color:var(--ink-f);font-size:17px;cursor:pointer;opacity:.6;transition:.2s;}
+.card .rm:hover{color:var(--shu);opacity:1;}
+.tag-area{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule);}
+.tchip{font-family:var(--serif);font-size:12px;padding:3px 10px;border-radius:14px;border:1px solid var(--rule);background:none;color:var(--ink-s);cursor:pointer;transition:.15s;}
+.section.good .tchip.sel{background:var(--green);color:#fff;border-color:var(--green);}
+.section.improve .tchip.sel{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.tag-add-btn{font-family:var(--serif);font-size:12px;padding:3px 10px;border-radius:14px;border:1px dashed var(--rule);background:none;color:var(--ink-f);cursor:pointer;}
+.tag-add-btn:hover{color:var(--shu);border-color:var(--shu);}
+.tag-add-inp{font-family:var(--serif);font-size:12px;padding:3px 8px;border-radius:14px;border:1px solid var(--ink-s);background:#fff;color:var(--ink);outline:none;width:96px;}
+.tag-hint{font-family:var(--l);font-style:italic;font-size:12px;color:var(--ink-f);}
+.add-card{font-family:var(--serif);font-size:14px;letter-spacing:.08em;background:none;border:1px dashed var(--rule);border-radius:10px;padding:8px 0;width:100%;cursor:pointer;transition:.2s;}
+.section.good .add-card{color:var(--green);}.section.good .add-card:hover{background:var(--green-bg);border-color:var(--green);}
+.section.improve .add-card{color:var(--indigo);}.section.improve .add-card:hover{background:var(--indigo-bg);border-color:var(--indigo);}
+
+/* footer */
+.footer{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:14px;background:linear-gradient(transparent,var(--paper) 38%);}
+.save{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.16em;color:#fff;background:var(--shu);border:none;padding:11px 36px;border-radius:30px;cursor:pointer;box-shadow:0 6px 18px rgba(184,64,44,.32);transition:.18s;}
+.save:hover{transform:translateY(-1px);}
+.status{font-size:13px;color:var(--ink-f);font-family:var(--l);letter-spacing:.04em;min-width:80px;opacity:0;transition:opacity .3s;}
+.status.show{opacity:1;}
+.formhint{font-size:12px;color:var(--ink-f);text-align:center;margin:16px 0 0;line-height:1.8;}
+
+/* others library */
+.lib-head{font-size:14px;letter-spacing:.1em;font-weight:600;border-top:1px solid var(--rule);padding-top:18px;margin:24px 0 12px;}
+.lib-head span{font-family:var(--l);font-size:12px;color:var(--ink-f);margin-left:8px;letter-spacing:.04em;font-weight:400;}
+.lib-row{position:relative;display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);}
+.lib-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;margin-top:8px;}
+.lib-dot.good{background:var(--green);}.lib-dot.improve{background:var(--indigo);}
+.lib-dot.happy{background:var(--rose);}.lib-dot.sad{background:var(--indigo);}
+.lib-body{flex:1;padding-right:54px;}
+.lib-src{font-family:var(--l);font-size:12px;color:var(--gold);margin-bottom:2px;}
+.lib-feel{font-family:var(--l);font-size:12px;font-style:italic;}
+.lib-feel.happy{color:var(--rose);}.lib-feel.sad{color:var(--indigo);}
+.lib-what{font-size:15px;font-weight:600;}
+.lib-why{font-size:13px;color:var(--ink-s);}
+.lib-tags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;}
+.lib-tag{font-family:var(--l);font-size:11px;color:var(--ink-f);border:1px solid var(--rule);border-radius:10px;padding:1px 7px;}
+.lib-empty{color:var(--ink-f);font-style:italic;font-size:14px;padding:10px 0;}
+
+/* feeling switch — card style */
+.fsw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px;}
+.fsw button{display:flex;flex-direction:row;align-items:center;gap:5px;padding:13px 6px;border-radius:14px;border:1.5px solid var(--rule);background:#fff;cursor:pointer;transition:.2s;text-align:left;position:relative;overflow:visible;}
+.fsw-card-icon{position:relative;flex-shrink:0;}
+.fsw-icon-circle{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;color:var(--ink-s);}
+.fsw-spark{position:absolute;font-size:7px;color:var(--rose);line-height:1;pointer-events:none;}
+.fsw-spark-tl{top:-4px;left:-3px;}
+.fsw-spark-bl{bottom:-4px;left:-3px;}
+.fsw-spark-tr{top:-4px;right:-3px;}
+.fsw-labels{flex:1;min-width:0;}
+.fsw-main{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--ink);display:block;line-height:1.35;letter-spacing:.01em;white-space:nowrap;}
+.fsw-sub{font-family:var(--l);font-style:italic;font-size:10px;color:var(--ink-f);display:block;margin-top:2px;}
+.fsw-indicator{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--rule);background:#fff;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.fsw-indicator::after{content:"";display:none;}
+/* selected */
+.fsw .fsw-h.on{background:var(--rose-bg);border-color:var(--rose);}
+.fsw .fsw-h.on .fsw-indicator{background:var(--rose);border-color:var(--rose);}
+.fsw .fsw-h.on .fsw-indicator::after{content:"✓";display:block;color:#fff;font-size:11px;font-weight:700;line-height:1;margin-top:-1px;}
+.fsw .fsw-s.on{background:var(--indigo-bg);border-color:var(--indigo);}
+.fsw .fsw-s.on .fsw-indicator{background:var(--indigo);border-color:var(--indigo);}
+.fsw .fsw-s.on .fsw-indicator::after{content:"✓";display:block;color:#fff;font-size:11px;font-weight:700;line-height:1;margin-top:-1px;}
+.emo-section label{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.04em;margin:20px 0 7px;}
+.emo-licon{font-size:15px;}
+.emo-ta{width:100%;font-family:var(--serif);font-size:16px;padding:10px 13px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);outline:none;resize:none;overflow:hidden;line-height:1.75;min-height:56px;}
+.emo-ta:focus,.src-in:focus{border-color:var(--shu);}
+.emo-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.etag-chip{font-family:var(--serif);font-size:12px;padding:4px 12px;border-radius:14px;border:1px solid var(--rule);background:none;color:var(--ink-s);cursor:pointer;transition:.15s;}
+.etag-chip.sel.happy{background:var(--rose);color:#fff;border-color:var(--rose);}
+.etag-chip.sel.sad{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.emo-add-btn{font-family:var(--serif);font-size:12px;padding:4px 12px;border-radius:14px;border:1px dashed var(--rule);background:none;color:var(--ink-f);cursor:pointer;}
+.emo-add-btn:hover{color:var(--shu);border-color:var(--shu);}
+.emo-add-inp{font-family:var(--serif);font-size:12px;padding:3px 8px;border-radius:14px;border:1px solid var(--ink-s);background:#fff;color:var(--ink);outline:none;width:96px;}
+.emo-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:22px 0 0;}
+.emo-save{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.14em;color:#fff;border:none;padding:11px 32px;border-radius:30px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.15);transition:.18s;}
+.emo-save.happy{background:var(--shu);}.emo-save.sad{background:var(--shu);}
+.emo-save:hover{transform:translateY(-1px);}
+
+/* review */
+#vRev{display:none;}
+.stats{display:flex;gap:12px;margin-bottom:26px;flex-wrap:wrap;}
+.stat{flex:1;min-width:80px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px;}
+.stat .num{font-size:28px;font-weight:700;line-height:1;}
+.stat .lab{font-size:11px;color:var(--ink-s);letter-spacing:.06em;margin-top:5px;}
+.stat.g .num{color:var(--green);}.stat.i .num{color:var(--indigo);}
+.tagblock{margin-bottom:20px;}
+.tagblock h3{font-size:15px;font-weight:600;letter-spacing:.08em;margin:0 0 10px;padding-left:13px;position:relative;}
+.tagblock h3::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;}
+.tagblock.g h3::before{background:var(--green);}.tagblock.i h3::before{background:var(--indigo);}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{font-family:var(--serif);font-size:13px;padding:4px 12px;border-radius:16px;border:1px solid var(--rule);background:none;cursor:pointer;color:var(--ink-s);transition:.18s;}
+.chip .ct{font-family:var(--l);font-size:11px;color:var(--ink-f);margin-left:4px;}
+.tagblock.g .chip:hover,.tagblock.g .chip.on{background:var(--green);color:#fff;border-color:var(--green);}
+.tagblock.i .chip:hover,.tagblock.i .chip.on{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.tagblock.g .chip.on .ct,.tagblock.i .chip.on .ct{color:rgba(255,255,255,.7);}
+.tag-empty{color:var(--ink-f);font-style:italic;font-size:13px;}
+.stream-head{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:18px;margin-top:24px;margin-bottom:6px;}
+.stream-head h3{font-size:14px;letter-spacing:.1em;margin:0;}
+.stream-head .clear{font-size:13px;color:var(--shu);background:none;border:none;cursor:pointer;font-family:var(--serif);}
+.filt{display:flex;gap:7px;margin:8px 0 16px;}
+.filt button{font-family:var(--serif);font-size:13px;padding:4px 13px;border-radius:15px;border:1px solid var(--rule);background:none;color:var(--ink-s);cursor:pointer;transition:.18s;}
+.filt button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.srow{position:relative;display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);}
+.srow .dot{width:8px;height:8px;border-radius:50%;margin-top:9px;flex:0 0 auto;}
+.srow.good .dot{background:var(--green);}.srow.improve .dot{background:var(--indigo);}
+.srow .sdate{font-family:var(--l);font-size:12px;color:var(--ink-f);}
+.srow .swhat{font-size:15px;font-weight:600;margin:2px 0 1px;}
+.srow .swhy{font-size:13px;color:var(--ink-s);}
+.srow .stags{margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;}
+.srow .stag{font-family:var(--l);font-size:11px;color:var(--ink-f);border:1px solid var(--rule);border-radius:10px;padding:1px 7px;}
+.stream-empty{color:var(--ink-f);font-style:italic;padding:28px 0;text-align:center;}
+
+/* tag report */
+#vTag{display:none;}
+.rback{font-family:var(--serif);font-size:14px;color:var(--ink-s);background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;}
+.rback:hover{color:var(--shu);}
+.rtitle{font-size:28px;font-weight:700;letter-spacing:.04em;line-height:1.2;}
+.rtitle .rtag{color:var(--ink);}.rtitle .rsuffix{font-size:17px;font-weight:500;color:var(--ink-s);margin-left:8px;}
+.rsummary{font-family:var(--l);font-size:13px;color:var(--ink-s);padding:8px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:4px;}
+.rblock{margin-top:24px;}
+.rblock h3{font-size:16px;font-weight:600;letter-spacing:.06em;margin:0 0 10px;padding-left:15px;position:relative;}
+.rblock h3::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;}
+.rblock.good h3::before{background:var(--green);}.rblock.improve h3::before{background:var(--indigo);}
+.rblock.others h3::before{background:var(--gold);}.rblock.emotion h3::before{background:var(--rose);}
+.rblock h3 span{font-family:var(--l);font-size:12px;color:var(--ink-f);margin-left:6px;}
+.rrow{position:relative;padding:11px 50px 12px 13px;border-bottom:1px solid var(--line);border-left:3px solid;background:var(--card);border-radius:0 8px 8px 0;margin-bottom:7px;}
+.rblock.good .rrow{border-left-color:var(--green);}.rblock.improve .rrow{border-left-color:var(--indigo);}
+.rblock.others .rrow{border-left-color:var(--gold);}.rblock.emotion .rrow{border-left-color:var(--rose);}
+.sdate{font-family:var(--l);font-size:12px;color:var(--ink-f);}
+.swhat{font-size:15px;font-weight:600;margin:2px 0 1px;}.swhy{font-size:13px;color:var(--ink-s);}
+.stags{margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;}
+.stag{font-family:var(--l);font-size:11px;color:var(--ink-f);border:1px solid var(--rule);border-radius:10px;padding:1px 7px;}
+.rempty{color:var(--ink-f);font-style:italic;font-size:14px;padding:6px 0;}
+.rsrc{font-family:var(--l);font-size:12px;color:var(--gold);margin-bottom:2px;}
+.rfeel{font-family:var(--l);font-size:12px;font-style:italic;margin-bottom:2px;}
+.rfeel.happy{color:var(--rose);}.rfeel.sad{color:var(--indigo);}
+
+/* row controls */
+.rowctrls{position:absolute;top:7px;right:3px;display:flex;gap:2px;}
+.rowctrls button{border:none;background:none;cursor:pointer;color:var(--ink-f);font-size:15px;padding:3px 5px;border-radius:6px;transition:.15s;}
+.rowctrls .c-ed:hover{color:var(--ink);background:rgba(42,39,35,.06);}
+.rowctrls .c-del{font-size:17px;}
+.rowctrls .c-del:hover{color:var(--shu);background:rgba(184,64,44,.09);}
+.rowctrls .c-share{font-size:14px;}
+.rowctrls .c-share:hover{color:var(--teal);background:var(--teal-bg);}
+.rowctrls .c-share.shared{color:var(--teal);}
+
+/* tag panel */
+.scrim{position:fixed;inset:0;background:rgba(42,39,35,.32);opacity:0;pointer-events:none;transition:opacity .3s;z-index:10;}
+.scrim.open{opacity:1;pointer-events:auto;}
+.tpanel{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--paper-deep);box-shadow:-10px 0 40px rgba(42,39,35,.18);transform:translateX(100%);transition:transform .34s cubic-bezier(.4,0,.2,1);z-index:11;padding:26px 22px;overflow-y:auto;}
+.tpanel.open{transform:translateX(0);}
+.tpanel h2{font-size:16px;letter-spacing:.18em;font-weight:600;margin:0 0 4px;}
+.tpanel .sub{font-family:var(--l);font-style:italic;color:var(--ink-f);font-size:12px;margin-bottom:16px;border-bottom:1px solid var(--rule);padding-bottom:12px;}
+.trow{display:flex;align-items:center;padding:3px 0;border-bottom:1px solid var(--line);}
+.tname{flex:1;text-align:left;font-family:var(--serif);font-size:15px;color:var(--ink);background:none;border:none;cursor:pointer;padding:8px 2px;transition:color .18s;}
+.tname:hover{color:var(--shu);}
+.tchev{color:var(--ink-f);margin-left:3px;}
+.tdel{border:none;background:none;color:var(--ink-f);font-size:17px;cursor:pointer;padding:5px 4px;transition:.2s;}
+.tdel:hover{color:var(--shu);}
+.tadd{display:flex;gap:8px;margin-top:16px;}
+.tadd input{flex:1;font-family:var(--serif);font-size:15px;padding:8px 11px;border:1px solid var(--rule);border-radius:9px;background:#fff;color:var(--ink);outline:none;}
+.tadd button{font-family:var(--serif);font-size:14px;color:#fff;background:var(--shu);border:none;border-radius:9px;padding:0 15px;cursor:pointer;}
+.tnote{font-size:11px;color:var(--ink-f);margin-top:14px;line-height:1.7;}
+
+/* modals */
+.modal-back{position:fixed;inset:0;background:rgba(42,39,35,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;}
+.modal-back.open{opacity:1;pointer-events:auto;}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;width:min(460px,93vw);max-height:88vh;overflow-y:auto;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:0 20px 60px rgba(42,39,35,.3);padding:22px;z-index:21;transition:opacity .25s,transform .25s;}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+.modal h3{margin:0 0 14px;font-size:17px;letter-spacing:.06em;font-weight:600;}
+.modal .ml{display:block;font-family:var(--l);font-style:italic;font-size:12px;color:var(--ink-s);letter-spacing:.06em;margin:12px 0 5px;}
+.m-in,.m-ta{width:100%;font-family:var(--serif);font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:8px;padding:9px 11px;outline:none;}
+.m-ta{min-height:72px;resize:vertical;line-height:1.7;}
+.m-in:focus,.m-ta:focus{border-color:var(--shu);}
+.seg2{display:flex;gap:7px;margin-bottom:4px;}
+.seg2 button{flex:1;font-family:var(--serif);font-size:14px;padding:8px;border:1px solid var(--rule);border-radius:8px;background:none;color:var(--ink-s);cursor:pointer;transition:.15s;}
+.seg2 .s2-own.on,.seg2 .s2-oth.on{color:#fff;}
+.seg2 .s2-own.on{background:var(--ink);border-color:var(--ink);}
+.seg2 .s2-oth.on{background:var(--gold);border-color:var(--gold);}
+.seg2 .s2-good.on{background:var(--green);border-color:var(--green);}
+.seg2 .s2-imp.on{background:var(--indigo);border-color:var(--indigo);}
+.seg2 .s2-happy.on{background:var(--rose);border-color:var(--rose);}
+.seg2 .s2-sad.on{background:var(--indigo);border-color:var(--indigo);}
+.m-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.mtchip{font-family:var(--serif);font-size:12px;padding:3px 10px;border-radius:14px;border:1px solid var(--rule);background:none;color:var(--ink-s);cursor:pointer;transition:.15s;}
+.m-tags.good .mtchip.sel{background:var(--green);color:#fff;border-color:var(--green);}
+.m-tags.improve .mtchip.sel{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.m-tags.others .mtchip.sel{background:var(--gold);color:#fff;border-color:var(--gold);}
+.m-tags.happy .mtchip.sel{background:var(--rose);color:#fff;border-color:var(--rose);}
+.m-tags.sad .mtchip.sel{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+.modal-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px;}
+.m-cancel{font-family:var(--serif);font-size:14px;background:none;border:none;color:var(--ink-s);cursor:pointer;padding:7px 10px;}
+.m-save{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.1em;color:#fff;background:var(--shu);border:none;border-radius:22px;padding:9px 24px;cursor:pointer;}
+.m-del{font-family:var(--serif);font-size:14px;color:#fff;background:var(--shu);border:none;border-radius:22px;padding:8px 18px;cursor:pointer;margin-right:auto;}
+#cModal p{font-size:15px;line-height:1.7;margin:2px 0;}
+
+/* share feed */
+#vShare{display:none;}
+.feed-empty{color:var(--ink-f);font-style:italic;padding:36px 0;text-align:center;font-family:var(--l);}
+.feed-loading{color:var(--ink-f);font-size:13px;padding:24px 0;text-align:center;font-family:var(--l);}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;margin-bottom:14px;}
+.fcard-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.fcard-nick{font-size:14px;font-weight:600;color:var(--ink);}
+.fcard-date{font-family:var(--l);font-size:12px;color:var(--ink-f);margin-left:auto;}
+.fcard-type{font-family:var(--l);font-size:11px;padding:2px 9px;border-radius:10px;color:#fff;}
+.fcard-type.own_good{background:var(--green);}.fcard-type.own_improve{background:var(--indigo);}
+.fcard-type.others{background:var(--gold);}.fcard-type.emotion{background:var(--rose);}
+.fcard-src{font-family:var(--l);font-size:12px;color:var(--gold);margin-bottom:3px;}
+.fcard-feel{font-family:var(--l);font-size:12px;font-style:italic;margin-bottom:3px;}
+.fcard-feel.happy{color:var(--rose);}.fcard-feel.sad{color:var(--indigo);}
+.fcard-what{font-size:16px;font-weight:600;margin:4px 0 2px;}
+.fcard-why{font-size:13px;color:var(--ink-s);}
+.fcard-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.fcard-tag{font-family:var(--l);font-size:11px;color:var(--ink-f);border:1px solid var(--rule);border-radius:10px;padding:1px 7px;}
+.fcard-actions{display:flex;align-items:center;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);}
+.like-btn{font-family:var(--serif);font-size:13px;background:none;border:1px solid var(--rule);border-radius:20px;padding:4px 14px;cursor:pointer;color:var(--ink-s);transition:.18s;display:flex;align-items:center;gap:5px;}
+.like-btn:hover{border-color:var(--rose);color:var(--rose);}
+.like-btn.liked{background:var(--rose);color:#fff;border-color:var(--rose);}
+.comment-toggle{font-family:var(--serif);font-size:13px;background:none;border:none;color:var(--ink-f);cursor:pointer;padding:4px 0;transition:.15s;}
+.comment-toggle:hover{color:var(--ink);}
+.comments-area{margin-top:10px;}
+.comment-item{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:8px;}
+.comment-nick{font-size:13px;font-weight:600;color:var(--ink);flex:0 0 auto;}
+.comment-body{font-size:13px;color:var(--ink-s);}
+.comment-form{display:flex;gap:8px;margin-top:8px;}
+.comment-in{flex:1;font-family:var(--serif);font-size:14px;padding:7px 11px;border:1px solid var(--rule);border-radius:9px;background:#fff;color:var(--ink);outline:none;}
+.comment-in:focus{border-color:var(--teal);}
+.comment-send{font-family:var(--serif);font-size:13px;font-weight:600;color:#fff;background:var(--teal);border:none;border-radius:9px;padding:0 14px;cursor:pointer;}
+
+/* main nav (書く / 見る) */
+.bar-r-top{justify-content:center;margin-bottom:6px;}
+.tagmgr-top{font-family:var(--serif);font-size:12px;color:var(--ink-s);background:none;border:1px solid var(--rule);border-radius:16px;padding:6px 20px;cursor:pointer;transition:.2s;letter-spacing:.1em;}
+.tagmgr-top:hover{border-color:var(--shu);color:var(--shu);}
+.main-nav{display:flex;gap:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;width:100%;}
+.main-nav button{font-family:var(--serif);font-size:13px;letter-spacing:.08em;padding:7px 18px;background:none;border:none;color:var(--ink-s);cursor:pointer;transition:.2s;flex:1;text-align:center;}
+.main-nav button.on{background:var(--ink);color:var(--paper);}
+
+/* sub nav (経験学習 / 価値観分析) */
+.sub-nav{margin-bottom:14px;}
+.sub-nav .seg{width:100%;}
+.sub-nav .seg button{flex:1;}
+/* sub-sub nav (私/誰か, happy/sad) */
+.sub-sub-nav{margin-bottom:20px;}
+.seg-sm button{font-size:11px;padding:6px 4px;}
+
+/* 見る view */
+.read-head{margin-bottom:20px;}
+.read-stats{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.rstat{flex:1;min-width:70px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px;}
+.rstat .rnum{font-size:24px;font-weight:700;line-height:1;}
+.rstat .rlab{font-size:11px;color:var(--ink-s);letter-spacing:.06em;margin-top:4px;}
+.rstat.g .rnum{color:var(--green);}.rstat.i .rnum{color:var(--indigo);}.rstat.e .rnum{color:var(--rose);}
+.read-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+.rtag-chip{font-family:var(--serif);font-size:12px;padding:4px 12px;border-radius:14px;border:1px solid var(--rule);background:none;color:var(--ink-s);cursor:pointer;transition:.15s;}
+.rtag-chip:hover{border-color:var(--gold);color:var(--gold);}
+.rtag-chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.rtag-clear{font-family:var(--serif);font-size:12px;padding:4px 10px;border-radius:14px;border:1px dashed var(--rule);background:none;color:var(--ink-f);cursor:pointer;}
+.ritem{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);}
+.ritem-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;margin-top:7px;}
+.ritem-dot.good{background:var(--green);}.ritem-dot.improve{background:var(--indigo);}
+.ritem-dot.happy{background:var(--rose);}.ritem-dot.sad{background:var(--indigo);}
+.ritem-dot.others{background:var(--gold);}
+.ritem-body{flex:1;padding-right:40px;}
+.ritem-meta{font-family:var(--l);font-size:11px;color:var(--ink-f);margin-bottom:2px;}
+.ritem-type{font-family:var(--l);font-size:10px;padding:1px 7px;border-radius:8px;color:#fff;margin-right:6px;}
+.ritem-type.good{background:var(--green);}.ritem-type.improve{background:var(--indigo);}
+.ritem-type.happy{background:var(--rose);}.ritem-type.sad{background:var(--indigo);}
+.ritem-type.others{background:var(--gold);}
+.ritem-what{font-size:15px;font-weight:600;margin:2px 0 1px;}
+.ritem-why{font-size:13px;color:var(--ink-s);}
+.ritem-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.ritem-tag{font-family:var(--l);font-size:11px;color:var(--ink-f);border:1px solid var(--rule);border-radius:10px;padding:1px 7px;}
+.read-empty{color:var(--ink-f);font-style:italic;padding:36px 0;text-align:center;font-family:var(--l);}
+
+/* read mode choice (見る landing) */
+.read-choice{display:flex;flex-direction:column;gap:14px;padding-top:8px;grid-column:1/-1;}
+.read-choice-card{border-radius:18px;padding:28px 22px;cursor:pointer;transition:.2s;border:1.5px solid transparent;position:relative;overflow:hidden;}
+.read-choice-card:active{transform:scale(.98);}
+.rcc-tend{background:linear-gradient(135deg,#f0ece0 0%,#e8e0cc 100%);border-color:#d6ccb4;}
+.rcc-val{background:linear-gradient(135deg,#eaecf5 0%,#dfe2f0 100%);border-color:#cdd0e8;}
+.rcc-label{font-family:var(--l);font-style:italic;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px;}
+.rcc-tend .rcc-label{color:#8a7a55;}
+.rcc-val .rcc-label{color:#5a607a;}
+.rcc-title{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.3;margin-bottom:10px;white-space:nowrap;}
+.rcc-tend .rcc-title{color:#3d2f1e;}
+.rcc-val .rcc-title{color:#2a3050;}
+.rcc-desc{font-family:var(--serif);font-size:13px;line-height:1.8;opacity:.7;}
+.rcc-tend .rcc-desc{color:#5a4a30;}
+.rcc-val .rcc-desc{color:#3a4060;}
+.rcc-arrow{position:absolute;right:22px;bottom:22px;font-size:20px;opacity:.35;}
+/* shelf back button in grid view */
+.shelf-back{font-family:var(--serif);font-size:13px;color:var(--ink-s);background:none;border:none;cursor:pointer;padding:0 0 16px;letter-spacing:.06em;display:flex;align-items:center;gap:4px;}
+.shelf-back:hover{color:var(--shu);}
+
+/* shelf grid (見る view) */
+.shelf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:4px;user-select:none;-webkit-user-select:none;}
+.shelf-card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px 14px 14px;cursor:pointer;transition:.18s;text-align:center;user-select:none;-webkit-user-select:none;}
+.shelf-card:hover{border-color:var(--gold);box-shadow:0 3px 12px rgba(156,115,34,.12);}
+.shelf-card-name{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--ink);margin-bottom:8px;}
+.shelf-card-count{font-family:var(--l);font-size:22px;font-weight:700;color:var(--gold);line-height:1;}
+.shelf-card-count-label{font-family:var(--l);font-size:10px;color:var(--ink-f);margin-top:2px;font-style:italic;}
+.shelf-card-empty .shelf-card-name{color:var(--ink-f);}
+.shelf-card-empty .shelf-card-count{color:var(--rule);}
+.shelf-card-all{background:var(--ink);border-color:var(--ink);}
+.shelf-card-all .shelf-card-name{color:var(--paper);}
+.shelf-card-all .shelf-card-count{color:var(--gold);}
+.shelf-card-dark .shelf-card-name{color:#fff;}
+.shelf-card-dark .shelf-card-count{color:rgba(255,255,255,.7);}
+.shelf-card-dark .shelf-card-count-label{color:rgba(255,255,255,.4);}
+.shelf-empty{color:var(--ink-f);font-family:var(--l);font-style:italic;text-align:center;padding:40px 0;grid-column:1/-1;}
+.shelf-card.dragging{opacity:.35;transform:scale(.95);}
+.shelf-card.float{position:fixed;z-index:100;pointer-events:none;transform:scale(1.07) rotate(1.5deg);box-shadow:0 14px 36px rgba(42,39,35,.25);transition:none !important;opacity:.96;}
+.shelf-card.jiggle{animation:jiggle .2s ease-in-out infinite alternate;}
+@keyframes jiggle{0%{transform:rotate(-1.4deg);}100%{transform:rotate(1.4deg);}}
+/* color picker popup */
+.shelf-colorpicker{position:fixed;z-index:200;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:12px 14px;box-shadow:0 8px 28px rgba(42,39,35,.18);display:flex;gap:9px;align-items:center;flex-wrap:wrap;max-width:240px;}
+.scp-swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s;flex-shrink:0;}
+.scp-swatch:hover{transform:scale(1.2);}
+.scp-swatch.active{border-color:var(--ink);}
+.scp-close{font-size:16px;color:var(--ink-f);background:none;border:none;cursor:pointer;padding:0 2px;margin-left:2px;}
+
+/* nickname modal */
+#nickModal .nick-wrap{text-align:center;padding:10px 0 4px;}
+#nickModal .nick-desc{font-size:14px;color:var(--ink-s);line-height:1.8;margin-bottom:18px;}
+#nickModal .nick-code-label{font-family:var(--l);font-style:italic;font-size:12px;color:var(--ink-s);margin-bottom:5px;display:block;}
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <div class="brand">
+      <svg class="logo-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 49 Q17 46 8 48 L8 38 Q17 36 28 39Z" stroke="#c9a065" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+        <path d="M28 49 Q39 46 48 48 L48 38 Q39 36 28 39Z" stroke="#c9a065" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+        <line x1="28" y1="39" x2="28" y2="49" stroke="#c9a065" stroke-width="1.2"/>
+        <line x1="28" y1="39" x2="28" y2="22" stroke="#c9a065" stroke-width="1.4"/>
+        <path d="M28 30 Q19 23 14 27 Q19 32 28 30Z" fill="#c9a065"/>
+        <path d="M28 30 Q37 23 42 27 Q37 32 28 30Z" fill="#c9a065"/>
+        <circle cx="28" cy="16" r="4.5" stroke="#c9a065" stroke-width="1.4" fill="none"/>
+        <circle cx="28" cy="16" r="1.8" fill="#c9a065"/>
+      </svg>
+      <div class="logo-name">LIFRARY</div>
+      <div class="logo-sub"><span class="logo-quote">"</span><span class="logo-em">自分を知る</span><span class="logo-quote">"</span> 図書館</div>
+    </div>
+    <div class="bar-r">
+      <div class="main-nav">
+        <button id="tabWrite" class="on">書く</button>
+        <button id="tabRead">見る</button>
+      </div>
+    </div>
+  </div>
+  <div id="writeSubNav" class="sub-nav">
+    <div class="seg">
+      <button id="tabExp" class="on">経験学習</button>
+      <button id="tabEmo">価値観分析</button>
+    </div>
+  </div>
+
+  <!-- 経験タブ -->
+  <div id="vExp">
+    <div class="msw">
+      <button class="msw-own on" id="mswOwn">自分の</button>
+      <button class="msw-oth" id="mswOth">誰かの</button>
+    </div>
+    <div id="dateArea">
+      <div class="datehead">
+        <div class="yr" id="year"></div>
+        <div class="dm"><span id="md"></span> <span class="wd" id="wd"></span></div>
+        <div class="nav">
+          <button id="prev">&#8249;</button>
+          <button class="today" id="todayBtn">きょう</button>
+          <button id="next">&#8250;</button>
+        </div>
+      </div>
+    </div>
+    <div id="srcArea" style="display:none">
+      <div class="src-field">
+        <div class="src-label">引用</div>
+        <input class="src-in" id="srcInput" placeholder="例：『７つの習慣』／田中さん">
+      </div>
+    </div>
+    <div class="section good">
+      <div class="sec-label"><span class="jp">good</span><span class="en">What worked — and why</span></div>
+      <div id="goodList"></div>
+      <button class="add-card" data-side="good">＋ 追加</button>
+    </div>
+    <div class="section improve">
+      <div class="sec-label"><span class="jp">more</span><span class="en">What fell short — and why</span></div>
+      <div id="improveList"></div>
+      <button class="add-card" data-side="improve">＋ 追加</button>
+    </div>
+    <p class="catch">自分専用の本を、ここから綴る。</p>
+    <p class="formhint">記録は自動で本棚へ。「棚案内」からいつでも取り出せます。</p>
+  </div>
+
+  <!-- 価値観タブ -->
+  <div id="vEmo" style="display:none">
+    <div class="fsw">
+      <button class="fsw-h on" id="fswH">
+        <div class="fsw-labels">
+          <span class="fsw-main">嬉しかったこと</span>
+          <span class="fsw-sub">Good</span>
+        </div>
+        <div class="fsw-indicator"></div>
+      </button>
+      <button class="fsw-s" id="fswS">
+        <div class="fsw-labels">
+          <span class="fsw-main">悲しかったこと</span>
+          <span class="fsw-sub">Sad</span>
+        </div>
+        <div class="fsw-indicator"></div>
+      </button>
+    </div>
+    <div class="emo-section">
+      <label><span class="emo-licon">🪶</span> 何があったのか</label>
+      <textarea class="emo-ta" id="eWhat" placeholder="どんな出来事・状況だったか"></textarea>
+      <label><span class="emo-licon">💡</span> なぜそう感じたか（任意）</label>
+      <textarea class="emo-ta" id="eWhy" placeholder="自分の中のどんな価値観が反応したか"></textarea>
+      <label><span class="emo-licon">🏷</span> タグ</label>
+      <div class="emo-tags" id="eTagArea"></div>
+    </div>
+    <div class="emo-actions">
+      <span class="status" id="emoStatus">記録しました</span>
+      <button class="emo-save happy" id="eBtn">記録する</button>
+    </div>
+    <div class="lib-head">価値観の記録 <span id="emoCount"></span></div>
+    <div id="emoList"></div>
+  </div>
+
+
+  <!-- 見るタブ -->
+  <div id="vRead" style="display:none">
+    <div id="shelfGrid" class="shelf-grid"></div>
+  </div>
+
+  <!-- タグ別ページ -->
+  <div id="vTag" style="display:none">
+    <button class="rback" id="tagBack">← フロアへ</button>
+    <div class="rtitle"><span class="rtag" id="rTagName"></span><span class="rsuffix" id="rTagSuffix"> コーナー</span></div>
+    <div class="rsummary" id="rSummary"></div>
+    <div class="rblock good"><h3>自分の経験 ー 良かったこと<span id="rc1"></span></h3><div id="r1"></div></div>
+    <div class="rblock improve"><h3>自分の経験 ー もう少し<span id="rc2"></span></h3><div id="r2"></div></div>
+    <div class="rblock others"><h3>引用<span id="rc3"></span></h3><div id="r3"></div></div>
+    <div class="rblock emotion"><h3>価値観の記録<span id="rc4"></span></h3><div id="r4"></div></div>
+  </div>
+
+</div>
+
+<div class="footer" id="footer">
+  <span class="status" id="expStatus">記録しました</span>
+  <button class="save" id="expSave">記録する</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="tpanel" id="tpanel">
+  <h2>棚 案 内</h2>
+  <div class="sub">コーナーをタップして本棚を開く</div>
+  <div id="tagAdmin"></div>
+  <div class="tadd">
+    <input id="newTagIn" placeholder="コーナー名" maxlength="20">
+    <button id="addTagBtn">開架</button>
+  </div>
+  <div class="tnote">コーナーを閉じても、記録のラベルはそのまま残ります。</div>
+</aside>
+
+<div class="modal-back" id="modalBack"></div>
+
+<!-- 編集モーダル -->
+<div class="modal" id="editModal">
+  <h3>記録を編集</h3>
+  <div id="mSrcRow" style="display:none">
+    <label class="ml">出典</label>
+    <input class="m-in" id="mSrc">
+  </div>
+  <div id="mSideRow" style="display:none">
+    <label class="ml">区分</label>
+    <div class="seg2" id="mSideSeg">
+      <button class="s2-good" data-side="good">良かった</button>
+      <button class="s2-imp" data-side="improve">もう少し</button>
+    </div>
+  </div>
+  <div id="mFeelRow" style="display:none">
+    <label class="ml">感情</label>
+    <div class="seg2" id="mFeelSeg">
+      <button class="s2-happy" data-feel="嬉しい">happy</button>
+      <button class="s2-sad" data-feel="悲しい">sad</button>
+    </div>
+  </div>
+  <label class="ml">何が</label><input class="m-in" id="mWhat">
+  <label class="ml">なぜ</label><textarea class="m-ta" id="mWhy"></textarea>
+  <label class="ml">タグ</label><div class="m-tags" id="mTagArea"></div>
+  <div class="modal-foot">
+    <button class="m-del" id="mDel">削除</button>
+    <button class="m-cancel" id="mCancel">キャンセル</button>
+    <button class="m-save" id="mSave">保存</button>
+  </div>
+</div>
+
+<!-- 確認モーダル -->
+<div class="modal" id="cModal">
+  <p id="cMsg"></p>
+  <div class="modal-foot">
+    <button class="m-cancel" id="cNo">キャンセル</button>
+    <button class="m-del" id="cYes">削除する</button>
+  </div>
+</div>
+
+
+<script>
+const WEEK=["日","月","火","水","木","金","土"];
+const $=id=>document.getElementById(id);
+let current=new Date();
+let db={own:{},others:[],emotions:[],tags:[],tagColors:{}};
+const DB_KEY="diary:db:v2";
+
+/* ---- storage layer ---- */
+const store=(()=>{
+  const hasWS=typeof window!=="undefined"&&window.storage&&typeof window.storage.get==="function";
+  function lsOK(){try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}}
+  const useLS=!hasWS&&lsOK();
+  const mem={};const PFX="diary:";
+  return{
+    mode:hasWS?"cloud":(useLS?"local":"memory"),
+    async get(k){if(hasWS){try{const r=await window.storage.get(k,false);return r&&r.value!=null?r.value:null;}catch(e){return null;}}if(useLS){const v=localStorage.getItem(PFX+k);return v==null?null:v;}return k in mem?mem[k]:null;},
+    async set(k,v){if(hasWS){await window.storage.set(k,v,false);return;}if(useLS){localStorage.setItem(PFX+k,v);return;}mem[k]=v;}
+  };
+})();
+async function saveDB(){try{await store.set(DB_KEY,JSON.stringify(db));}catch(e){}}
+async function loadDB(){
+  const v=await store.get(DB_KEY);
+  if(v){try{const o=JSON.parse(v);db.own=o.own||o.entries||{};db.others=o.others||[];db.emotions=o.emotions||[];db.tags=Array.isArray(o.tags)?o.tags:[];db.tagColors=o.tagColors||{};}catch(e){}}
+  if(!Object.keys(db.own).length&&!db.others.length&&!db.tags.length){
+    const v1=await store.get("diary:db:v1");
+    if(v1){try{const o=JSON.parse(v1);db.own=o.own||o.entries||{};db.tags=Array.isArray(o.tags)?o.tags:[];}catch(e){}}
+  }
+  if(!db.tags.length)db.tags=["ヘルスケア","睡眠","運動","食事","仕事術","時間管理","集中・生産性","学び・自己投資","メンタル","人間関係","コミュニケーション","家族","お金・資産","習慣"];
+  // 初期色設定（tagColorsが空の場合のみ）
+  if(!Object.keys(db.tagColors).length){
+    const defaultColors={
+      // 身体・健康 → ミント
+      "ヘルスケア":"#e6f2ed","睡眠":"#e6f2ed","運動":"#e6f2ed","食事":"#e6f2ed",
+      // 仕事・生産性 → スカイ
+      "仕事術":"#e8f0f8","時間管理":"#e8f0f8","集中・生産性":"#e8f0f8","AI":"#e8f0f8",
+      // 学び・成長 → サンド
+      "学び・自己投資":"#f7f0dc","習慣":"#f7f0dc",
+      // 心・つながり → ラベンダー
+      "メンタル":"#ede8f5","人間関係":"#ede8f5","コミュニケーション":"#ede8f5","家族":"#ede8f5",
+      // ライフプランニング → ピーチ
+      "お金・資産":"#fdeee6",
+    };
+    db.tagColors=defaultColors;
+  }
+  await saveDB();
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+function autosize(t){t.style.height="auto";t.style.height=t.scrollHeight+"px";}
+function fmtDate(iso){const [y,m,d]=iso.split("-").map(Number);const w=WEEK[new Date(y,m-1,d).getDay()];return `${y}.${String(m).padStart(2,"0")}.${String(d).padStart(2,"0")} (${w})`;}
+function fmtDatetime(iso){const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;}
+function curIso(){return `${current.getFullYear()}-${String(current.getMonth()+1).padStart(2,"0")}-${String(current.getDate()).padStart(2,"0")}`;}
+
+
+/* ---- date header ---- */
+function renderDate(){
+  const d=current;
+  $("year").textContent=d.getFullYear();
+  $("md").textContent=`${d.getMonth()+1}月${d.getDate()}日`;
+  const w=d.getDay();
+  $("wd").textContent=`${WEEK[w]}曜日`;
+  $("wd").className="wd"+(w===0?" sun":w===6?" sat":"");
+  $("todayBtn").style.visibility=(d.toDateString()===new Date().toDateString())?"hidden":"visible";
+}
+$("prev").onclick=()=>{current=new Date(current.getTime()-864e5);renderDate();};
+$("next").onclick=()=>{current=new Date(current.getTime()+864e5);renderDate();};
+$("todayBtn").onclick=()=>{current=new Date();renderDate();};
+
+/* ---- experience mode switch ---- */
+let expMode="own";
+function setExpMode(m){
+  expMode=m;
+  $("mswOwn").classList.toggle("on",m==="own");
+  $("mswOth").classList.toggle("on",m==="oth");
+  $("dateArea").style.display=m==="own"?"block":"none";
+  $("srcArea").style.display=m==="oth"?"block":"none";
+  const _lb=$("othersLib");
+  const _lh=_lb&&_lb.previousElementSibling;
+  // 書くタブでは引用リストを非表示（見るタブのタグ選択時のみ表示）
+  if(_lb)_lb.style.display="none";
+  if(_lh&&_lh.classList.contains("lib-head"))_lh.style.display="none";
+  // 区分見出しを切り替え
+  const gJp=document.querySelector(".section.good .jp");
+  const gEn=document.querySelector(".section.good .en");
+  const iJp=document.querySelector(".section.improve .jp");
+  const iEn=document.querySelector(".section.improve .en");
+  if(m==="oth"){
+    if(gJp)gJp.textContent="good";if(gEn)gEn.textContent="What resonated with you";
+    if(iJp)iJp.textContent="more";if(iEn)iEn.textContent="What you want to dig deeper";
+  } else {
+    if(gJp)gJp.textContent="good";if(gEn)gEn.textContent="What worked — and why";
+    if(iJp)iJp.textContent="more";if(iEn)iEn.textContent="What fell short — and why";
+  }
+  if(m==="oth")renderOtherList();
+}
+$("mswOwn").onclick=()=>setExpMode("own");
+$("mswOth").onclick=()=>setExpMode("oth");
+
+/* ---- experience cards ---- */
+function addCard(side,it){
+  it=it||{};
+  const list=$(side==="good"?"goodList":"improveList");
+  const el=document.createElement("div");
+  el.className="card";el._tags=new Set(it.tags||[]);
+  const ph=side==="good"?"うまくいったこと":"もう少しだったこと";
+  el.innerHTML=`<button class="rm">&times;</button>
+    <input class="what" placeholder="${ph}" value="${esc(it.what||"")}">
+    <textarea class="why" placeholder="なぜそうなった？">${esc(it.why||"")}</textarea>
+    <div class="tag-area"></div>`;
+  el.querySelector(".rm").onclick=()=>el.remove();
+  const why=el.querySelector(".why");
+  why.addEventListener("input",()=>autosize(why));
+  list.appendChild(el);autosize(why);renderCardTags(el,side);
+  return el;
+}
+function renderCardTags(el,side){
+  const area=el.querySelector(".tag-area");area.innerHTML="";
+  if(!db.tags.length){const h=document.createElement("span");h.className="tag-hint";h.textContent="タグはまだありません →";area.appendChild(h);}
+  db.tags.forEach(t=>{
+    const c=document.createElement("button");
+    c.className="tchip"+(el._tags.has(t)?" sel":"");c.textContent=t;
+    c.onclick=()=>{if(el._tags.has(t)){el._tags.delete(t);c.classList.remove("sel");}else{el._tags.add(t);c.classList.add("sel");}};
+    area.appendChild(c);
+  });
+  const ab=document.createElement("button");ab.className="tag-add-btn";ab.textContent="＋ タグ";
+  ab.onclick=()=>startCardTagAdd(el,ab,side);area.appendChild(ab);
+}
+function startCardTagAdd(el,btn,side){
+  const inp=document.createElement("input");inp.className="tag-add-inp";inp.placeholder="新しいタグ";
+  btn.replaceWith(inp);inp.focus();
+  let done=false;
+  const finish=()=>{if(done)return;done=true;const v=inp.value.trim();if(v&&!db.tags.includes(v)){db.tags.push(v);saveDB();}if(v)el._tags.add(v);renderAllCardTags();};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish();}else if(e.key==="Escape"){done=true;renderCardTags(el,side);}});
+  inp.addEventListener("blur",()=>setTimeout(finish,100));
+}
+function renderAllCardTags(){["good","improve"].forEach(side=>{const list=$(side+"List");[...list.querySelectorAll(".card")].forEach(c=>renderCardTags(c,side));});}
+function collect(side){
+  return [...$(side+"List").querySelectorAll(".card")].map(c=>({
+    what:c.querySelector(".what").value.trim(),
+    why:c.querySelector(".why").value.trim(),
+    tags:[...c._tags]
+  })).filter(x=>x.what||x.why);
+}
+function clearCards(){$("goodList").innerHTML="";$("improveList").innerHTML="";addCard("good");addCard("improve");}
+document.querySelectorAll(".add-card").forEach(b=>b.onclick=()=>addCard(b.dataset.side,{}));
+
+/* ---- save experience ---- */
+async function saveExp(){
+  const addG=collect("good"),addI=collect("improve");
+  if(!addG.length&&!addI.length){flashExp("入力がありません");return;}
+  if(expMode==="own"){
+    const iso=curIso();const cur=db.own[iso]||{good:[],improve:[]};
+    db.own[iso]={good:(cur.good||[]).concat(addG),improve:(cur.improve||[]).concat(addI),updatedAt:new Date().toISOString()};
+  } else {
+    const src=$("srcInput").value.trim();
+    addG.forEach(it=>db.others.push({id:uid(),source:src,side:"good",...it,createdAt:new Date().toISOString()}));
+    addI.forEach(it=>db.others.push({id:uid(),source:src,side:"improve",...it,createdAt:new Date().toISOString()}));
+    $("srcInput").value="";
+  }
+  $("expSave").disabled=true;
+  try{await saveDB();flashExp("記録しました");clearCards();if(expMode==="oth")renderOtherList();}
+  catch(e){flashExp("保存できませんでした");}
+  $("expSave").disabled=false;
+}
+$("expSave").onclick=saveExp;
+let ft1;function flashExp(m){const s=$("expStatus");s.textContent=m;s.classList.add("show");clearTimeout(ft1);ft1=setTimeout(()=>s.classList.remove("show"),2000);}
+
+/* ---- others library ---- */
+function renderOtherList(){
+  const box=$("othersLib");if(!box)return;
+  const items=db.others.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  box.innerHTML="";
+  const head=box.previousElementSibling;if(head&&head.classList.contains("lib-head"))head.querySelector("span").textContent=`${items.length}件`;
+  if(!items.length){box.innerHTML='<div class="lib-empty">まだ記録がありません</div>';return;}
+  items.forEach(it=>{
+    const row=makeLibRow(it,"others",()=>openEdit({type:"others",item:it}),()=>confirmDel("この記録を削除しますか？",async()=>{db.others=db.others.filter(x=>x.id!==it.id);await saveDB();renderOtherList();await refreshActive();}),it);
+    box.appendChild(row);
+  });
+}
+
+/* ---- emotion tab ---- */
+let emoFeeling="嬉しい";
+let emoTagSet=new Set();
+function setFeeling(f){
+  emoFeeling=f;
+  $("fswH").classList.toggle("on",f==="嬉しい");
+  $("fswS").classList.toggle("on",f==="悲しい");
+  $("eBtn").className="emo-save "+(f==="嬉しい"?"happy":"sad");
+  $("eBtn").textContent="記録する";
+  renderEmoTags();
+}
+$("fswH").onclick=()=>setFeeling("嬉しい");
+$("fswS").onclick=()=>setFeeling("悲しい");
+function renderEmoTags(){
+  const box=$("eTagArea");box.innerHTML="";
+  db.tags.forEach(t=>{
+    const c=document.createElement("button");
+    c.className="etag-chip "+(emoFeeling==="嬉しい"?"happy":"sad")+(emoTagSet.has(t)?" sel":"");
+    c.textContent=t;
+    c.onclick=()=>{if(emoTagSet.has(t)){emoTagSet.delete(t);c.classList.remove("sel");}else{emoTagSet.add(t);c.classList.add("sel");}};
+    box.appendChild(c);
+  });
+  const ab=document.createElement("button");ab.className="emo-add-btn";ab.textContent="＋ タグ";
+  ab.onclick=()=>startEmoTagAdd(ab);box.appendChild(ab);
+}
+function startEmoTagAdd(btn){
+  const inp=document.createElement("input");inp.className="emo-add-inp";inp.placeholder="新しいタグ";
+  btn.replaceWith(inp);inp.focus();
+  let done=false;
+  const finish=()=>{if(done)return;done=true;const v=inp.value.trim();if(v&&!db.tags.includes(v)){db.tags.push(v);saveDB();}if(v)emoTagSet.add(v);renderEmoTags();};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish();}else if(e.key==="Escape"){done=true;renderEmoTags();}});
+  inp.addEventListener("blur",()=>setTimeout(finish,100));
+}
+async function saveEmotion(){
+  const what=$("eWhat").value.trim(),why=$("eWhy").value.trim();
+  if(!what){let s=$("emoStatus");s.textContent="入力がありません";s.classList.add("show");setTimeout(()=>s.classList.remove("show"),2000);return;}
+  db.emotions.push({id:uid(),feeling:emoFeeling,what,why,tags:[...emoTagSet],createdAt:new Date().toISOString()});
+  emoTagSet=new Set();
+  $("eBtn").disabled=true;
+  try{await saveDB();let s=$("emoStatus");s.textContent="記録しました";s.classList.add("show");setTimeout(()=>s.classList.remove("show"),2000);$("eWhat").value="";$("eWhy").value="";$("eWhat").style.height="";$("eWhy").style.height="";renderEmoTags();renderEmoList();}
+  catch(e){}
+  $("eBtn").disabled=false;
+}
+$("eBtn").onclick=saveEmotion;
+[$("eWhat"),$("eWhy")].forEach(t=>t.addEventListener("input",()=>autosize(t)));
+function renderEmoList(){
+  const items=db.emotions.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  $("emoCount").textContent=`${items.length}件`;
+  const box=$("emoList");box.innerHTML="";
+  if(!items.length){box.innerHTML='<div class="lib-empty">まだ記録がありません</div>';return;}
+  items.forEach(it=>{
+    const row=makeLibRow(it,"emotion",()=>openEdit({type:"emotion",item:it}),()=>confirmDel("この感情の記録を削除しますか？",async()=>{db.emotions=db.emotions.filter(x=>x.id!==it.id);await saveDB();renderEmoList();await refreshActive();}),it);
+    box.appendChild(row);
+  });
+}
+function makeLibRow(it,type,onEdit,onDel,rawItem){
+  const row=document.createElement("div");row.className="lib-row";
+  const dot=document.createElement("div");
+  dot.className="lib-dot "+({good:"good",improve:"improve","嬉しい":"happy","悲しい":"sad"}[it.side||it.feeling||type]||"");
+  const body=document.createElement("div");body.className="lib-body";
+  let inner="";
+  if(it.source)inner+=`<div class="lib-src">📎 ${esc(it.source)}</div>`;
+  if(it.feeling)inner+=`<div class="lib-feel ${it.feeling==="嬉しい"?"happy":"sad"}">${it.feeling==="嬉しい"?"happy":"sad"}</div>`;
+  if(it.what)inner+=`<div class="lib-what">${esc(it.what)}</div>`;
+  if(it.why)inner+=`<div class="lib-why">${esc(it.why)}</div>`;
+  if(it.tags&&it.tags.length)inner+=`<div class="lib-tags">${it.tags.map(t=>`<span class="lib-tag">${esc(t)}</span>`).join("")}</div>`;
+  body.innerHTML=inner;
+  const ctrls=document.createElement("div");ctrls.className="rowctrls";
+  const ed=document.createElement("button");ed.className="c-ed";ed.title="編集";ed.textContent="✎";ed.onclick=e=>{e.stopPropagation();onEdit();};
+  const dl=document.createElement("button");dl.className="c-del";dl.title="削除";dl.textContent="×";dl.onclick=e=>{e.stopPropagation();onDel();};
+  ctrls.appendChild(ed);ctrls.appendChild(dl);
+  row.appendChild(dot);row.appendChild(body);row.appendChild(ctrls);
+  return row;
+}
+
+
+/* ---- view switching ---- */
+let currentView="exp", prevView="exp";
+let currentMode="write"; // write | read
+let readMode=null; // null=choice, "tendency"=傾向, "values"=価値観
+
+function showMode(m){
+  currentMode=m;
+  $("tabWrite").classList.toggle("on",m==="write");
+  $("tabRead").classList.toggle("on",m==="read");
+  $("writeSubNav").style.display=m==="write"?"block":"none";
+  if(m==="write"){
+    showView(currentView==="read"?"exp":currentView);
+  } else {
+    readMode=null; // 見るに戻ったら必ず2択から
+    showView("read");
+  }
+}
+
+function showView(v){
+  prevView=currentView;currentView=v;
+  const views=["vExp","vEmo","vRead","vTag"];
+  views.forEach(id=>$(id).style.display="none");
+  const map={exp:"vExp",emo:"vEmo",read:"vRead",tag:"vTag"};
+  if(map[v])$(map[v]).style.display="block";
+  $("footer").style.display=v==="exp"?"flex":"none";
+  $("tabExp").classList.toggle("on",v==="exp");
+  $("tabEmo").classList.toggle("on",v==="emo");
+  if(v==="read")buildRead();
+  window.scrollTo(0,0);
+}
+
+$("tabWrite").onclick=()=>showMode("write");
+$("tabRead").onclick=()=>showMode("read");
+$("tabExp").onclick=()=>showView("exp");
+$("tabEmo").onclick=()=>{showView("emo");renderEmoList();renderEmoTags();};
+$("tagBack").onclick=()=>{
+  if(currentMode==="read"){showView("read");}
+  else showView(prevView==="tag"?"exp":prevView);
+};
+
+/* ---- read view (shelf grid) ---- */
+let allOwnItems=[];
+function buildAllOwn(){
+  allOwnItems=[];
+  Object.keys(db.own).forEach(iso=>{const e=db.own[iso]||{};
+    (e.good||[]).forEach((it,idx)=>allOwnItems.push({iso,side:"good",idx,...it,_date:iso}));
+    (e.improve||[]).forEach((it,idx)=>allOwnItems.push({iso,side:"improve",idx,...it,_date:iso}));
+  });
+}
+function countTag(t,mode){
+  const m=mode||readMode;
+  if(t===null){
+    if(m==="tendency")return allOwnItems.length+db.others.length;
+    if(m==="values")return db.emotions.length;
+    return allOwnItems.length+db.others.length+db.emotions.length;
+  }
+  let n=0;
+  if(!m||m==="tendency"){
+    n+=allOwnItems.filter(i=>(i.tags||[]).includes(t)).length;
+    n+=db.others.filter(i=>(i.tags||[]).includes(t)).length;
+  }
+  if(!m||m==="values"){
+    n+=db.emotions.filter(i=>(i.tags||[]).includes(t)).length;
+  }
+  return n;
+}
+function buildRead(){
+  buildAllOwn();
+  const grid=$("shelfGrid");grid.innerHTML="";
+
+  if(!readMode){
+    // --- 2択ランディング ---
+    const box=document.createElement("div");box.className="read-choice";
+    // 傾向カード
+    const t1=document.createElement("div");t1.className="read-choice-card rcc-tend";
+    const tendN=allOwnItems.length+db.others.length;
+    t1.innerHTML=`<div class="rcc-label">Experience</div>
+      <div class="rcc-title">自分の傾向を知る</div>
+      <div class="rcc-desc">経験・出来事から見えてくる<br>行動パターンと学び（${tendN}件）</div>
+      <span class="rcc-arrow">›</span>`;
+    t1.onclick=()=>{readMode="tendency";buildRead();};
+    // 価値観カード
+    const t2=document.createElement("div");t2.className="read-choice-card rcc-val";
+    const valN=db.emotions.length;
+    t2.innerHTML=`<div class="rcc-label">Values</div>
+      <div class="rcc-title">自分の価値観を知る</div>
+      <div class="rcc-desc">感情の記録から浮かび上がる<br>大切にしていること（${valN}件）</div>
+      <span class="rcc-arrow">›</span>`;
+    t2.onclick=()=>{readMode="values";buildRead();};
+    box.appendChild(t1);box.appendChild(t2);
+    grid.appendChild(box);
+    return;
+  }
+
+  // --- 棚グリッド（カテゴリ選択後）---
+  // 戻るボタン
+  const back=document.createElement("button");
+  back.className="shelf-back";
+  back.innerHTML=`← ${readMode==="tendency"?"自分の傾向を知る":"自分の価値観を知る"}`;
+  back.onclick=()=>{readMode=null;buildRead();};
+  grid.style.display="block"; // override grid to show back button full-width
+  grid.appendChild(back);
+
+  // グリッドコンテナ
+  const inner=document.createElement("div");inner.className="shelf-grid-inner";
+  inner.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:12px;";
+  grid.appendChild(inner);
+
+  // すべて card
+  const totalN=readMode==="tendency"
+    ?allOwnItems.length+db.others.length
+    :db.emotions.length;
+  const allCard=document.createElement("div");
+  allCard.className="shelf-card shelf-card-all";
+  allCard.innerHTML=`<div class="shelf-card-name">すべて</div><div class="shelf-card-count">${totalN}</div><div class="shelf-card-count-label">records</div>`;
+  allCard.onclick=()=>openTagReport(null,readMode);
+  inner.appendChild(allCard);
+
+  // タグカード
+  const relevantTags=db.tags.filter(t=>{
+    if(readMode==="tendency")
+      return allOwnItems.some(i=>(i.tags||[]).includes(t))||db.others.some(i=>(i.tags||[]).includes(t));
+    else
+      return db.emotions.some(i=>(i.tags||[]).includes(t));
+  });
+  const allTagsSorted=[...db.tags].sort((a,b)=>countTag(b,readMode)-countTag(a,readMode));
+  allTagsSorted.forEach(t=>{
+    const n=countTag(t,readMode);
+    const col=db.tagColors[t]||null;
+    const isDark=col&&isDarkColor(col);
+    const card=document.createElement("div");
+    card.className="shelf-card"+(n===0?" shelf-card-empty":"")+(isDark?" shelf-card-dark":"");
+    if(col)card.style.background=col;
+    card.innerHTML=`<div class="shelf-card-name">${esc(t)}</div><div class="shelf-card-count">${n}</div><div class="shelf-card-count-label">records</div>`;
+    card.onclick=()=>openTagReport(t,readMode);
+    inner.appendChild(card);
+  });
+  // wire drag
+  initShelfDrag(inner);
+}
+
+/* ---- shelf color helpers ---- */
+const SHELF_COLORS=[
+  {hex:"#ffffff",label:"白"},
+  {hex:"#fce8ee",label:"ローズ"},
+  {hex:"#fdeee6",label:"ピーチ"},
+  {hex:"#f7f0dc",label:"サンド"},
+  {hex:"#e6f2ed",label:"ミント"},
+  {hex:"#e8f0f8",label:"スカイ"},
+  {hex:"#ede8f5",label:"ラベンダー"},
+  {hex:"#edf2e8",label:"セージ"},
+  {hex:"#2a2723",label:"ダーク"},
+];
+function isDarkColor(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return(0.299*r+0.587*g+0.114*b)<128;
+}
+let _colorPickerEl=null;
+function closeColorPicker(){if(_colorPickerEl){_colorPickerEl.remove();_colorPickerEl=null;}}
+function showColorPicker(card,tagName){
+  closeColorPicker();
+  const rect=card.getBoundingClientRect();
+  const pop=document.createElement("div");
+  pop.className="shelf-colorpicker";
+  _colorPickerEl=pop;
+  const curCol=db.tagColors[tagName]||"#ffffff";
+  SHELF_COLORS.forEach(({hex,label})=>{
+    const sw=document.createElement("button");
+    sw.className="scp-swatch"+(curCol===hex?" active":"");
+    sw.style.background=hex;
+    sw.style.border=hex==="#ffffff"?"2px solid #ddd2bd":"2px solid "+(curCol===hex?"#2a2723":"transparent");
+    sw.title=label;
+    sw.onclick=e=>{
+      e.stopPropagation();
+      if(hex==="#ffffff"){delete db.tagColors[tagName];}
+      else{db.tagColors[tagName]=hex;}
+      saveDB();closeColorPicker();buildRead();initShelfDrag();
+    };
+    pop.appendChild(sw);
+  });
+  const cls=document.createElement("button");cls.className="scp-close";cls.textContent="×";
+  cls.onclick=e=>{e.stopPropagation();closeColorPicker();};
+  pop.appendChild(cls);
+  // position: below card if space, else above
+  const popH=56,margin=8;
+  let top=rect.bottom+margin;
+  if(top+popH>window.innerHeight)top=rect.top-popH-margin;
+  pop.style.top=Math.max(8,top)+"px";
+  pop.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-260))+"px";
+  document.body.appendChild(pop);
+  // close on outside tap
+  setTimeout(()=>document.addEventListener("click",closeColorPicker,{once:true}),0);
+}
+
+/* ---- shelf drag-reorder (long-press + touch/mouse drag) ---- */
+let _shelfDragActive=false;
+function initShelfDrag(container){
+  const grid=container||$("shelfGrid");
+  if(!grid)return;
+  const allCards=[...grid.querySelectorAll(".shelf-card:not(.shelf-card-all)")];
+  if(!allCards.length)return;
+
+  let order=[...db.tags];
+  let editMode=false;
+  let dragging=false;
+  let dragTag=null,floatEl=null,offX=0,offY=0,overTag=null;
+  let pressCard=null,pressCX=0,pressCY=0,longTimer=null;
+  let moved=false;
+
+  function getCardByTag(t){
+    return grid.querySelector(`.shelf-card[data-tag="${CSS.escape(t)}"]`);
+  }
+
+  function enterEdit(){
+    if(editMode)return;
+    editMode=true;
+    allCards.forEach(c=>c.classList.add("jiggle"));
+  }
+
+  function exitEdit(){
+    editMode=false;
+    dragging=false;dragTag=null;overTag=null;
+    if(floatEl){floatEl.remove();floatEl=null;}
+    allCards.forEach(c=>c.classList.remove("jiggle","dragging"));
+    closeColorPicker();
+  }
+
+  function startDrag(card,cx,cy){
+    dragging=true;
+    dragTag=card.dataset.tag;
+    card.classList.remove("jiggle");
+    card.classList.add("dragging");
+    const r=card.getBoundingClientRect();
+    offX=cx-r.left; offY=cy-r.top;
+    floatEl=card.cloneNode(true);
+    floatEl.className="shelf-card float";
+    floatEl.style.width=r.width+"px";floatEl.style.height=r.height+"px";
+    floatEl.style.left=(cx-offX)+"px";floatEl.style.top=(cy-offY)+"px";
+    document.body.appendChild(floatEl);
+  }
+
+  function moveDrag(cx,cy){
+    if(!dragging||!floatEl)return;
+    floatEl.style.left=(cx-offX)+"px";floatEl.style.top=(cy-offY)+"px";
+    const fx=cx-offX+floatEl.offsetWidth/2,fy=cy-offY+floatEl.offsetHeight/2;
+    let nearest=null,minD=Infinity;
+    allCards.forEach(c=>{
+      if(c.dataset.tag===dragTag)return;
+      const r=c.getBoundingClientRect();
+      const d=Math.hypot(fx-(r.left+r.width/2),fy-(r.top+r.height/2));
+      if(d<minD){minD=d;nearest=c;}
+    });
+    const tTag=nearest&&minD<110?nearest.dataset.tag:null;
+    if(tTag&&tTag!==overTag){
+      overTag=tTag;
+      const di=order.indexOf(dragTag),ni=order.indexOf(tTag);
+      if(di>-1&&ni>-1){order.splice(di,1);order.splice(ni,0,dragTag);}
+      // DOM reorder
+      const allCard=grid.querySelector(".shelf-card-all");
+      const frag=document.createDocumentFragment();
+      if(allCard)frag.appendChild(allCard);
+      order.forEach(t=>{const c=getCardByTag(t);if(c)frag.appendChild(c);});
+      grid.appendChild(frag);
+    }
+  }
+
+  function endDrag(){
+    db.tags=[...order];saveDB();
+    dragging=false;dragTag=null;overTag=null;
+    if(floatEl){floatEl.remove();floatEl=null;}
+    allCards.forEach(c=>c.classList.remove("dragging"));
+    // keep jiggle on
+  }
+
+  // ---- TOUCH ----
+  allCards.forEach(card=>{
+    card.dataset.tag=card.querySelector(".shelf-card-name").textContent.trim();
+    card.addEventListener("selectstart",e=>e.preventDefault());
+
+    card.addEventListener("touchstart",e=>{
+      e.preventDefault();
+      pressCard=card;moved=false;
+      pressCX=e.touches[0].clientX;pressCY=e.touches[0].clientY;
+      if(editMode){
+        // in edit mode: long press starts drag, quick tap → color picker (handled in touchend)
+        longTimer=setTimeout(()=>{startDrag(card,pressCX,pressCY);},350);
+      } else {
+        longTimer=setTimeout(()=>{enterEdit();},400);
+      }
+    },{passive:false});
+
+    card.addEventListener("touchmove",e=>{
+      const tx=e.touches[0].clientX,ty=e.touches[0].clientY;
+      if(Math.hypot(tx-pressCX,ty-pressCY)>8)moved=true;
+      if(dragging){e.preventDefault();moveDrag(tx,ty);}
+      else if(moved){clearTimeout(longTimer);}
+    },{passive:false});
+
+    card.addEventListener("touchend",e=>{
+      clearTimeout(longTimer);
+      const ex=e.changedTouches[0].clientX,ey=e.changedTouches[0].clientY;
+      const dist=Math.hypot(ex-pressCX,ey-pressCY);
+      if(dragging){endDrag();}
+      else if(editMode&&dist<12){showColorPicker(card,card.dataset.tag);}
+      else if(!editMode&&dist<12){openTagReport(card.dataset.tag,readMode);}
+    });
+
+    // ---- MOUSE (desktop) ----
+    card.addEventListener("mousedown",e=>{
+      if(e.button!==0)return;
+      e.preventDefault();
+      pressCard=card;moved=false;
+      pressCX=e.clientX;pressCY=e.clientY;
+      if(editMode){
+        longTimer=setTimeout(()=>{startDrag(card,pressCX,pressCY);},350);
+      } else {
+        longTimer=setTimeout(()=>{enterEdit();},400);
+      }
+    });
+
+    card.addEventListener("click",e=>{
+      // handled via mouseup below for desktop
+    });
+  });
+
+  // global mouse handlers
+  document.addEventListener("mousemove",e=>{
+    if(Math.hypot(e.clientX-pressCX,e.clientY-pressCY)>8)moved=true;
+    if(dragging)moveDrag(e.clientX,e.clientY);
+  });
+  document.addEventListener("mouseup",e=>{
+    clearTimeout(longTimer);
+    const dist=Math.hypot(e.clientX-pressCX,e.clientY-pressCY);
+    if(dragging){endDrag();}
+    else if(pressCard&&editMode&&dist<12){showColorPicker(pressCard,pressCard.dataset.tag);}
+    else if(pressCard&&!editMode&&dist<12&&!moved){openTagReport(pressCard.dataset.tag,readMode);}
+    pressCard=null;moved=false;
+  });
+
+  // tap outside → exit edit mode
+  document.addEventListener("click",function onOut(e){
+    if(!editMode)return;
+    if(!e.target.closest("#shelfGrid")&&!e.target.closest(".shelf-colorpicker")&&!e.target.closest(".shelf-grid-inner")){
+      exitEdit();document.removeEventListener("click",onOut);
+    }
+  });
+}
+function mkCtrl(it){
+  const w=document.createElement("div");w.className="rowctrls";
+  const ed=document.createElement("button");ed.className="c-ed";ed.title="編集";ed.textContent="✎";
+  ed.onclick=e=>{e.stopPropagation();openEdit({type:"own",item:it});};
+  const dl=document.createElement("button");dl.className="c-del";dl.title="削除";dl.textContent="×";
+  dl.onclick=e=>{e.stopPropagation();confirmDel("この記録を削除しますか？",async()=>{
+    const arr=db.own[it.iso]&&db.own[it.iso][it.side];if(arr)arr.splice(it.idx,1);
+    const e2=db.own[it.iso];if(e2&&!(e2.good&&e2.good.length)&&!(e2.improve&&e2.improve.length))delete db.own[it.iso];
+    await saveDB();await refreshActive();});};
+  w.appendChild(ed);w.appendChild(dl);return w;
+}
+
+/* ---- tag report ---- */
+let reportTag=null;
+function openTagReport(tag,mode){
+  reportTag=tag;
+  const m=mode||readMode;
+  const isAll=tag===null;
+  $("rTagName").textContent=isAll?"すべて":tag;
+  $("rTagSuffix").textContent=isAll?" の記録":" コーナー";
+  buildAllOwn();
+  const filt=isAll?(()=>true):(x=>(x.tags||[]).includes(tag));
+  // 傾向モードは経験/引用のみ、価値観モードは感情のみ
+  const showExp=!m||m==="tendency";
+  const showVal=!m||m==="values";
+  const g=showExp?allOwnItems.filter(x=>x.side==="good"&&filt(x)):[];
+  const i=showExp?allOwnItems.filter(x=>x.side==="improve"&&filt(x)):[];
+  const o=showExp?db.others.filter(filt).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)):[];
+  const em=showVal?db.emotions.filter(filt).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)):[];
+  // summaryとブロック表示切替
+  $("rSummary").textContent=showExp&&showVal
+    ?`good ${g.length} / more ${i.length} ／ 引用 ${o.length} ／ 価値観 ${em.length}`
+    :showExp?`good ${g.length} / more ${i.length} ／ 引用 ${o.length}`
+    :`happy ${em.filter(x=>x.feeling==="嬉しい").length} / sad ${em.filter(x=>x.feeling==="悲しい").length}`;
+  $("rc1").textContent=g.length;$("rc2").textContent=i.length;$("rc3").textContent=o.length;$("rc4").textContent=em.length;
+  document.querySelector(".rblock.good").style.display=showExp?"block":"none";
+  document.querySelector(".rblock.improve").style.display=showExp?"block":"none";
+  document.querySelector(".rblock.others").style.display=showExp?"block":"none";
+  document.querySelector(".rblock.emotion").style.display=showVal?"block":"none";
+  renderRBlock("r1",g,"own-good");renderRBlock("r2",i,"own-improve");
+  renderRBlock("r3",o,"others");renderRBlock("r4",em,"emotion");
+  showView("tag");
+}
+function renderRBlock(boxId,items,type){
+  const box=$(boxId);box.innerHTML="";
+  if(!items.length){box.innerHTML='<div class="rempty">まだ記録がありません</div>';return;}
+  items.forEach(it=>{
+    const row=document.createElement("div");row.className="rrow";
+    let inner="";
+    if(it.source)inner+=`<div class="rsrc">📎 ${esc(it.source)}</div>`;
+    if(it.feeling)inner+=`<div class="rfeel ${it.feeling==="嬉しい"?"happy":"sad"}">${it.feeling==="嬉しい"?"happy":"sad"}</div>`;
+    if(it.iso)inner+=`<div class="sdate">${fmtDate(it.iso)}</div>`;
+    else if(it.createdAt)inner+=`<div class="sdate">${fmtDate(it.createdAt.slice(0,10))}</div>`;
+    if(it.what)inner+=`<div class="swhat">${esc(it.what)}</div>`;
+    if(it.why)inner+=`<div class="swhy">${esc(it.why)}</div>`;
+    const others2=(it.tags||[]).filter(t=>t!==reportTag);
+    if(others2.length)inner+=`<div class="stags">${others2.map(t=>`<span class="stag">${esc(t)}</span>`).join("")}</div>`;
+    row.innerHTML=inner;
+    let onEd,onDl;
+    if(type==="own-good"||type==="own-improve"){
+      onEd=()=>openEdit({type:"own",item:it});
+      onDl=()=>confirmDel("この記録を削除しますか？",async()=>{const arr=db.own[it.iso]&&db.own[it.iso][it.side];if(arr)arr.splice(it.idx,1);const e2=db.own[it.iso];if(e2&&!(e2.good&&e2.good.length)&&!(e2.improve&&e2.improve.length))delete db.own[it.iso];await saveDB();openTagReport(reportTag);});
+    } else if(type==="others"){
+      onEd=()=>openEdit({type:"others",item:it});
+      onDl=()=>confirmDel("この記録を削除しますか？",async()=>{db.others=db.others.filter(x=>x.id!==it.id);await saveDB();openTagReport(reportTag);});
+    } else {
+      onEd=()=>openEdit({type:"emotion",item:it});
+      onDl=()=>confirmDel("この感情の記録を削除しますか？",async()=>{db.emotions=db.emotions.filter(x=>x.id!==it.id);await saveDB();openTagReport(reportTag);});
+    }
+    const w=document.createElement("div");w.className="rowctrls";
+    const ed=document.createElement("button");ed.className="c-ed";ed.textContent="✎";ed.onclick=e=>{e.stopPropagation();onEd();};
+    const dl=document.createElement("button");dl.className="c-del";dl.textContent="×";dl.onclick=e=>{e.stopPropagation();onDl();};
+    w.appendChild(ed);w.appendChild(dl);row.appendChild(w);
+    box.appendChild(row);
+  });
+}
+async function refreshActive(){
+  buildAllOwn();
+  if(currentView==="read"){buildRead();}
+  else if(currentView==="tag"&&reportTag){openTagReport(reportTag);}
+  else if(currentView==="emo"){renderEmoList();}
+}
+
+
+/* ---- edit modal ---- */
+let editState=null;
+function openEdit({type,item}){
+  editState={type,item};
+  $("mSrcRow").style.display=type==="others"?"block":"none";
+  $("mSideRow").style.display=(type==="own"||type==="others")?"block":"none";
+  $("mFeelRow").style.display=type==="emotion"?"block":"none";
+  if(type==="others"){$("mSrc").value=item.source||"";}
+  if(type==="own"||type==="others"){
+    const side=item.side||"good";
+    document.querySelectorAll("#mSideSeg button").forEach(b=>b.classList.toggle("on",b.dataset.side===side));
+    editState.side=side;
+  }
+  if(type==="emotion"){
+    const feel=item.feeling||"嬉しい";
+    document.querySelectorAll("#mFeelSeg button").forEach(b=>b.classList.toggle("on",b.dataset.feel===feel));
+    editState.feeling=feel;
+  }
+  $("mWhat").value=item.what||"";$("mWhy").value=item.why||"";
+  editState.tags=new Set(item.tags||[]);
+  const tc=type==="own"?editState.side:type==="others"?"others":editState.feeling==="嬉しい"?"happy":"sad";
+  const box=$("mTagArea");box.className="m-tags "+tc;box.innerHTML="";
+  db.tags.forEach(t=>{const c=document.createElement("button");c.className="mtchip"+(editState.tags.has(t)?" sel":"");c.textContent=t;c.onclick=()=>{if(editState.tags.has(t)){editState.tags.delete(t);c.classList.remove("sel");}else{editState.tags.add(t);c.classList.add("sel");};};box.appendChild(c);});
+  openModal("editModal");
+}
+document.querySelectorAll("#mSideSeg button").forEach(b=>b.onclick=()=>{editState.side=b.dataset.side;document.querySelectorAll("#mSideSeg button").forEach(x=>x.classList.toggle("on",x.dataset.side===b.dataset.side));});
+document.querySelectorAll("#mFeelSeg button").forEach(b=>b.onclick=()=>{editState.feeling=b.dataset.feel;document.querySelectorAll("#mFeelSeg button").forEach(x=>x.classList.toggle("on",x.dataset.feel===b.dataset.feel));});
+$("mCancel").onclick=closeModal;
+$("mDel").onclick=()=>{
+  const msg=editState.type==="emotion"?"この感情の記録を削除しますか？":"この記録を削除しますか？";
+  closeModal();
+  confirmDel(msg,async()=>{
+    const{type,item}=editState;
+    if(type==="own"){const arr=db.own[item.iso]&&db.own[item.iso][item.side];if(arr)arr.splice(item.idx,1);const e2=db.own[item.iso];if(e2&&!(e2.good&&e2.good.length)&&!(e2.improve&&e2.improve.length))delete db.own[item.iso];}
+    else if(type==="others")db.others=db.others.filter(x=>x.id!==item.id);
+    else db.emotions=db.emotions.filter(x=>x.id!==item.id);
+    await saveDB();await refreshActive();
+  });
+};
+$("mSave").onclick=async()=>{
+  if(!editState)return;
+  const{type,item}=editState;
+  const what=$("mWhat").value.trim(),why=$("mWhy").value.trim();
+  const tags=[...editState.tags];
+  if(type==="own"){
+    const arr=db.own[item.iso]&&db.own[item.iso][item.side];
+    const newSide=editState.side;
+    if(arr)arr.splice(item.idx,1);
+    if(what||why){db.own[item.iso]=db.own[item.iso]||{good:[],improve:[]};(db.own[item.iso][newSide]=db.own[item.iso][newSide]||[]).push({what,why,tags});}
+    const e2=db.own[item.iso];if(e2&&!(e2.good&&e2.good.length)&&!(e2.improve&&e2.improve.length))delete db.own[item.iso];
+  } else if(type==="others"){
+    const idx=db.others.findIndex(x=>x.id===item.id);
+    if(idx>=0)db.others[idx]={...db.others[idx],source:$("mSrc").value.trim(),side:editState.side,what,why,tags};
+  } else {
+    const idx=db.emotions.findIndex(x=>x.id===item.id);
+    if(idx>=0)db.emotions[idx]={...db.emotions[idx],feeling:editState.feeling,what,why,tags};
+  }
+  await saveDB();closeModal();await refreshActive();
+};
+
+/* ---- confirm modal ---- */
+let confirmCb=null;
+function confirmDel(msg,cb){$("cMsg").textContent=msg;confirmCb=cb;openModal("cModal");}
+$("cNo").onclick=()=>{confirmCb=null;closeModal();};
+$("cYes").onclick=async()=>{const cb=confirmCb;confirmCb=null;closeModal();if(cb)await cb();};
+
+/* ---- modal helpers ---- */
+function openModal(id){$("modalBack").classList.add("open");["editModal","cModal"].forEach(m=>$(m).classList.toggle("open",m===id));}
+function closeModal(){$("modalBack").classList.remove("open");["editModal","cModal"].forEach(m=>$(m).classList.remove("open"));}
+$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal();};
+
+/* ---- tag manager ---- */
+function openTags(){renderTagAdmin();$("tpanel").classList.add("open");$("scrim").classList.add("open");}
+function closeTags(){$("tpanel").classList.remove("open");$("scrim").classList.remove("open");}
+$("scrim").onclick=closeTags;
+function renderTagAdmin(){
+  const box=$("tagAdmin");box.innerHTML="";
+  if(!db.tags.length){box.innerHTML='<div class="tag-empty">タグがありません</div>';return;}
+  db.tags.forEach(t=>{
+    const row=document.createElement("div");row.className="trow";
+    row.innerHTML=`<button class="tname">${esc(t)}<span class="tchev">›</span></button><button class="tdel">&times;</button>`;
+    row.querySelector(".tname").onclick=()=>{closeTags();openTagReport(t);};
+    row.querySelector(".tdel").onclick=()=>{db.tags=db.tags.filter(x=>x!==t);document.querySelectorAll("#goodList .card,#improveList .card").forEach(c=>c._tags&&c._tags.delete(t));saveDB();renderTagAdmin();renderAllCardTags();renderEmoTags();};
+    box.appendChild(row);
+  });
+}
+function addTagGlobal(){const v=$("newTagIn").value.trim();if(!v)return;if(!db.tags.includes(v))db.tags.push(v);$("newTagIn").value="";saveDB();renderTagAdmin();renderAllCardTags();renderEmoTags();}
+$("addTagBtn").onclick=addTagGlobal;
+$("newTagIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addTagGlobal();}});
+
+/* ---- others library injection ---- */
+function injectOthersLib(){
+  const srcArea=$("srcArea");
+  if($("othersLib"))return;
+  const lh=document.createElement("div");lh.className="lib-head";lh.innerHTML='引用 <span></span>';
+  const lb=document.createElement("div");lb.id="othersLib";
+  lh.style.display="none";lb.style.display="none";
+  srcArea.after(lh,lb);
+}
+
+/* ---- init ---- */
+(async()=>{
+  renderDate();
+  await loadDB();
+  clearCards();
+  injectOthersLib();
+  renderEmoTags();
+})();
+</script>
